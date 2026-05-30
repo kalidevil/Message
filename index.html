@@ -1,0 +1,161 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    width:100%;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:18px;
+    line-height:1.8;
+    color:#444;
+    margin-bottom:30px;
+}
+
+.question{
+    color:#ff4d6d;
+    margin-top:20px;
+}
+
+.buttons{
+    position:relative;
+    height:220px;
+    margin-top:30px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.05);
+}
+
+#noBtn{
+    background:#ff4d4d;
+    color:white;
+    position:absolute;
+    left:60%;
+    top:20px;
+}
+
+#result{
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+    color:#ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>❤️ A Message For You ❤️</h1>
+
+    <div class="message">
+        Hey Love ❤️<br><br>
+
+        I just wanted to remind you how much you mean to me.
+        No matter how busy life gets, talking to you always
+        makes my day better. Thank you for being my comfort,
+        my happiness, and my favorite person. 🥰<br><br>
+
+        Your smile can make a bad day good,
+        your voice can calm my mind,
+        and your presence makes everything feel right. ❤️<br><br>
+
+        I'm really lucky to have you in my life. 💕
+    </div>
+
+    <div class="question">
+        <h2>One very important question... 😆❤️</h2>
+        <br>
+        <h3>Can you stop being on call 24/7?</h3>
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const container = document.querySelector(".buttons");
+
+function moveButton() {
+
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    result.innerHTML =
+    "🥰❤️ Yayy! More time for us and less time for work calls. That's exactly what I wanted to hear! 😘💕";
+
+    document.querySelector(".question").style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+});
+</script>
+
+</body>
+</html>
+```
